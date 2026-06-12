@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Cell Reception GPS Logger</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Cell Reception GPS Logger</h1>
+      <p>Track reception quality over time with GPS points.</p>
+    </div>
+    <span id="installState" class="pill">PWA ready</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Logger</h2>
+      <div class="status-grid">
+        <div><span>GPS</span><strong id="gpsStatus">Not started</strong></div>
+        <div><span>Samples</span><strong id="sampleCount">0</strong></div>
+        <div><span>Duration</span><strong id="duration">00:00</strong></div>
+        <div><span>Accuracy</span><strong id="accuracy">—</strong></div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn">Start tracking</button>
+        <button id="stopBtn" disabled>Stop</button>
+        <button id="markBtn" disabled>Log point now</button>
+      </div>
+
+      <label class="field">
+        Reception quality
+        <input id="quality" type="range" min="0" max="5" step="1" value="3" />
+        <span id="qualityText">3 / 5 — usable</span>
+      </label>
+
+      <div class="two-col">
+        <label class="field">
+          Carrier / SIM
+          <input id="carrier" placeholder="e.g. T-Mobile, Verizon, AT&T" />
+        </label>
+        <label class="field">
+          Radio type
+          <select id="radio">
+            <option value="">Unknown</option>
+            <option>5G</option>
+            <option>LTE / 4G</option>
+            <option>3G</option>
+            <option>2G</option>
+            <option>Wi‑Fi calling</option>
+            <option>No service</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        Notes
+        <textarea id="notes" rows="2" placeholder="Optional: indoors, driving, dead zone, test device, etc."></textarea>
+      </label>
+
+      <label class="field checkbox">
+        <input id="autoLog" type="checkbox" checked />
+        Auto-log GPS updates while tracking
+      </label>
+
+      <label class="field">
+        Minimum time between auto-logs
+        <select id="interval">
+          <option value="5">5 seconds</option>
+          <option value="10" selected>10 seconds</option>
+          <option value="30">30 seconds</option>
+          <option value="60">1 minute</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Current position</h2>
+      <pre id="currentPosition">No GPS fix yet.</pre>
+      <p class="small">
+        True cellular signal strength values such as RSRP/RSRQ/SINR are not exposed to normal browser PWAs.
+        This app stores manual quality scores plus any coarse network fields the browser exposes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Exports</h2>
+      <div class="controls">
+        <button id="csvBtn">Download CSV</button>
+        <button id="jsonBtn">Download JSON</button>
+        <button id="geoBtn">Download GeoJSON</button>
+        <button id="clearBtn" class="danger">Clear data</button>
+      </div>
+      <label class="field">
+        Import previous JSON export
+        <input id="importFile" type="file" accept="application/json,.json" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Recent samples</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Quality</th>
+              <th>Lat</th>
+              <th>Lng</th>
+              <th>Accuracy</th>
+              <th>Network</th>
+            </tr>
+          </thead>
+          <tbody id="sampleTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Works offline after first load. Data is stored locally on this phone until exported or cleared.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
